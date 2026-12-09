@@ -51,6 +51,7 @@ public class RobotContainer {
 
   private void configureBindings() {
     swerve.setDefaultCommand(swerve.drive(driveStream));
+    intake.setDefaultCommand(intake.stop());
 
     driver.x().whileTrue(swerve.drive(aimingDriveStream))
               .onFalse(swerve.drive(driveStream));
