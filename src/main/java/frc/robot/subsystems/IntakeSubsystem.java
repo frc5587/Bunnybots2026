@@ -4,10 +4,13 @@ import com.revrobotics.spark.SparkMax;
 
 import static edu.wpi.first.units.Units.Amps;
 import static edu.wpi.first.units.Units.RPM;
+import static edu.wpi.first.units.Units.Rotation;
+import static edu.wpi.first.units.Units.Rotations;
 
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -58,8 +61,9 @@ public class IntakeSubsystem extends SubsystemBase {
    * @return A command to start the intake.
    */
   public Command outtakeOnce() {
-    // TODO: find better way
-    return intake.set(IntakeConstants.OUTTAKE_DUTY_CYCLE).raceWith(Commands.waitSeconds(IntakeConstants.OUTTAKE_SECONDS));
+    smc.setEncoderPosition(Angle.ofBaseUnits(0, Rotations));
+    return intake.set(IntakeConstants.OUTTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) > IntakeConstants.OUTTAKE_ROTATIONS))
+           .andThen(intake.set(IntakeConstants.INTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) < 0.0)));
   }
 
   /**

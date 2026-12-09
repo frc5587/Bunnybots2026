@@ -36,7 +36,7 @@ public final class Constants {
     public static final int MOTOR_ID = 30;
     public static final double INTAKE_DUTY_CYCLE = .5;
     public static final double OUTTAKE_DUTY_CYCLE = -.8;
-    public static final double OUTTAKE_SECONDS = 1.0; // TODO: tune
+    public static final double OUTTAKE_ROTATIONS = 3.0; // TODO: tune outtake distance
     public static final Current CURRENT_LIMIT = Amps.of(40);
 
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
