@@ -132,7 +132,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
    * @return {@link Rotation2d} of the robot's heading.
    */
   public Rotation2d getHeading() {
-    return new Rotation2d(drive.getGyroAngle());
+    return drive.getGyroRotation3d().toRotation2d();
   }
 
   /**
@@ -234,7 +234,7 @@ public class SwerveDriveSubsystem extends SubsystemBase {
   }
 
   public Command drive(SwerveInputStream stream) {
-    return drive.drive(() -> ChassisSpeeds.fromFieldRelativeSpeeds(stream.get(), new Rotation2d(drive.getGyroAngle())));
+    return drive.drive(() -> ChassisSpeeds.fromFieldRelativeSpeeds(stream.get(), getHeading()));
   }
 
   public void periodic() {
