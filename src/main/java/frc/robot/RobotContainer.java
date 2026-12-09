@@ -34,6 +34,14 @@ public class RobotContainer {
                                                 .withDeadband(0.05)
                                                 .withAllianceRelativeControl();
 
+  private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> driver.getLeftY() / 2,
+                                                                                () -> 0.0,
+                                                                                driver::getRightX)
+                                                .withControllerHeadingAxis(() -> -1, () -> 0)
+                                                .withHeadingControl(() -> true)
+                                                .withDeadband(0.05)
+                                                .withAllianceRelativeControl();
+
   public RobotContainer() {
     autoChooser = AutoBuilder.buildAutoChooser();
     SmartDashboard.putData("Auto Chooser", autoChooser);
@@ -43,6 +51,10 @@ public class RobotContainer {
 
   private void configureBindings() {
     swerve.setDefaultCommand(swerve.drive(driveStream));
+
+    driver.x().whileTrue(swerve.drive(aimingDriveStream))
+              .onFalse(swerve.drive(driveStream));
+
 
     operator.y().onTrue(elevator.thirdLevel());
     operator.b().onTrue(elevator.secondLevel());
