@@ -5,6 +5,10 @@ import static edu.wpi.first.units.Units.DegreesPerSecondPerSecond;
 import static edu.wpi.first.units.Units.MetersPerSecond;
 import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
+import static edu.wpi.first.units.Units.Second;
+import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volts;
+
 import com.ctre.phoenix6.hardware.Pigeon2;
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
@@ -19,22 +23,30 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
+import frc.robot.Constants.DrivebaseConstants;
+
+import java.io.File;
 import java.io.IOException;
 import java.util.function.DoubleSupplier;
 import limelight.networktables.AngularVelocity3d;
-import swervelib.parser.SwerveParser;
-
 import org.json.simple.parser.ParseException;
+
+import swervelib.SwerveDrive;
+import swervelib.parser.SwerveParser;
 import yams.mechanisms.config.SwerveDriveConfig;
-import yams.mechanisms.swerve.SwerveDrive;
+import yams.mechanisms.swerve.SwerveModule;
 import yams.mechanisms.swerve.utility.SwerveInputStream;
+import yams.motorcontrollers.SmartMotorController;
 import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
+import yams.telemetry.SwerveDriveTelemetryConfig;
 
 public class SwerveDriveSubsystem extends SubsystemBase {
 
@@ -55,11 +67,11 @@ public class SwerveDriveSubsystem extends SubsystemBase {
     var cfg = new SwerveDriveConfig()
         .withStartingPose(new Pose2d(3, 3, Rotation2d.kZero))
         .withSubsystem(this)
-        // Live tuning (steps 5 and 7) needs both drive-to-pose controllers.
         .withTranslationController(new PIDController(4, 0, 0))
-        .withRotationController(new PIDController(3, 0, 0))
-        .withTelemetry("swerve", TelemetryVerbosity.HIGH);
-    drive = new SwerveDrive(cfg);
+        .withRotationController(new PIDController(1, 0, 0))
+        .withTelemetry("swerve", new SwerveDriveTelemetryConfig(TelemetryVerbosity.HIGH));
+
+    drive = new SwerveParser(new File(Filesystem.getDeployDirectory(), "swerve/base")).createSwerveDrive(DrivebaseConstants.MAX_SPEED.in(MetersPerSecond)).;
 
     configurePathPlanner();
   }
@@ -80,8 +92,8 @@ public class SwerveDriveSubsystem extends SubsystemBase {
     AutoBuilder.configure(
         drive::getPose,
         drive::resetOdometry,
-        drive::getRobotRelativeSpeed,
-        (speeds, feedforwards) -> drive.setRobotRelativeChassisSpeeds(speeds, feedforwards.linearForces()),
+        drive::getRobotVelocity,
+        (speeds, feedforwards) -> drive.setChassisSpeeds(speeds, feedforwards.linearForces()),
         new PPHolonomicDriveController(new PIDConstants(5.0, 0.0, 0.0), new PIDConstants(5.0, 0.0, 0.0)),
         config,
         () -> DriverStation.getAlliance().orElse(DriverStation.Alliance.Blue) == DriverStation.Alliance.Red,
