@@ -1,12 +1,10 @@
 {
-  "$schema": "https://config.yagsl.com/schemas/swervedrive.json",
-  "gyro": {
-    "type": "canandgyro_can",
-    "id": 5,
-    "canbus": ""
+  "imu": {
+    "type": "navx_spi",
+    "id": 13,
+    "canbus": null
   },
-  "gyroAxis": "yaw",
-  "gyroInvert": false,
+  "invertedIMU": true,
   "modules": [
     "frontleft.json",
     "frontright.json",
