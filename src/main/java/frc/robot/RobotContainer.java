@@ -13,7 +13,7 @@ import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.PhotonVisionSubsystem;
 import frc.robot.subsystems.SwerveDriveSubsystem;
-import yams.mechanisms.swerve.utility.SwerveInputStream;
+import swervelib.SwerveInputStream;
 
 public class RobotContainer {
 
@@ -21,26 +21,26 @@ public class RobotContainer {
   private final CommandXboxController operator = new CommandXboxController(1);
   private final SendableChooser<Command> autoChooser;
 
-  private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
-  private final PhotonVisionSubsystem photonVision = new PhotonVisionSubsystem(swerve);
   private final ElevatorSubsystem elevator = new ElevatorSubsystem();
   private final IntakeSubsystem intake = new IntakeSubsystem();
+  private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
+  // private final PhotonVisionSubsystem photonVision = new PhotonVisionSubsystem(swerve);
 
   private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(driver::getLeftY,
                                                                                 driver::getLeftX,
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(driver::getRightX, driver::getRightY)
-                                                .withHeadingControl(() -> true)
-                                                .withDeadband(0.05)
-                                                .withAllianceRelativeControl();
+                                                .headingWhile(true)
+                                                .deadband(0.05)
+                                                .allianceRelativeControl(true);
 
   private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> driver.getLeftY() / 2,
                                                                                 () -> 0.0,
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(() -> -1, () -> 0)
-                                                .withHeadingControl(() -> true)
-                                                .withDeadband(0.05)
-                                                .withAllianceRelativeControl();
+                                                .headingWhile(true)
+                                                .deadband(0.05)
+                                                .allianceRelativeControl(true);
 
   public RobotContainer() {
     autoChooser = AutoBuilder.buildAutoChooser();

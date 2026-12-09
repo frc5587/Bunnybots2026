@@ -42,10 +42,10 @@ public final class Constants {
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withControlMode(ControlMode.CLOSED_LOOP)
         .withTelemetry("IntakeMotor", TelemetryVerbosity.HIGH)
-        .withGearing(new MechanismGearing(GearBox.fromReductionStages(18/34)))
+        .withGearing(new MechanismGearing(GearBox.fromReductionStages(18.0/34.0)))
         .withMotorInverted(false)
         .withIdleMode(MotorMode.COAST)
-        .withSupplyCurrentLimit(CURRENT_LIMIT);
+        .withStatorCurrentLimit(CURRENT_LIMIT);
 
     public static final FlyWheelConfig FLYWHEEL_CONFIG = new FlyWheelConfig()
         .withDiameter(Inches.of(2))
@@ -67,7 +67,7 @@ public final class Constants {
     public static final Distance CIRCUMFERENCE = Inches.of(0.25/* chain pitch */).times(16/* tooth count */); // TODO: use real elevator sprocket tooth count
     public static final Distance HEIGHT = Inches.of(72.5);
     public static final DCMotor DCMOTOR = DCMotor.getNEO(1);
-    public static final MechanismGearing GEARING = new MechanismGearing(GearBox.fromReductionStages(5, 5, 1/2)); // two 5:1s, then cascade rigging counts as 1/2
+    public static final MechanismGearing GEARING = new MechanismGearing(GearBox.fromReductionStages(5, 5, 1.0/2.0)); // two 5:1s, then cascade rigging counts as 1/2
 
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withMechanismCircumference(CIRCUMFERENCE)
