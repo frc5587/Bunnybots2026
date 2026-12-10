@@ -63,7 +63,7 @@ public class IntakeSubsystem extends SubsystemBase {
   public Command outtakeOnce() {
     smc.setEncoderPosition(Angle.ofBaseUnits(0, Rotations));
     return intake.set(IntakeConstants.OUTTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) > IntakeConstants.OUTTAKE_ROTATIONS))
-           .andThen(intake.set(IntakeConstants.INTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) < 0.0)));
+           .andThen(intake.set(IntakeConstants.INTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) < 1.0)));
   }
 
   /**
@@ -77,6 +77,8 @@ public class IntakeSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     intake.updateTelemetry();
+
+    SmartDashboard.putNumber("intake position????", smc.getRotorPosition().in(Rotation));
 
     SmartDashboard.putNumber("intake velocity", smc.getMechanismVelocity().in(RPM));
     if (smc.getMechanismSetpointVelocity().isPresent()) {
