@@ -72,12 +72,6 @@ public final class Constants {
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withMechanismCircumference(CIRCUMFERENCE)
         .withClosedLoopController(30, 0, 0)
-        .withExponentialProfile(ExponentialProfilePIDController
-            .createElevatorConstraints(Volts.of(12),
-                DCMOTOR,
-                ELEVATOR_MASS,
-                CIRCUMFERENCE.div(2 * Math.PI),
-                GEARING))
         .withSoftLimits(Meters.of(0), HEIGHT.minus(Inches.of(.25))) // .25" below max height
         .withStartingPosition(Meters.of(0)) // Required to simulate the elevator
         .withGearing(GEARING)

@@ -16,7 +16,7 @@
   },
   "encoder": {
     "type": "cancoder",
-    "id": 52,
+    "id": 22,
     "canbus": null
   },
   "inverted": {

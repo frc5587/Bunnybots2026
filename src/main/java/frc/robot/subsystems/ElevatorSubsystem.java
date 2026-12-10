@@ -10,18 +10,23 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import yams.mechanisms.positional.Elevator;
 import yams.motorcontrollers.SmartMotorController;
+import yams.motorcontrollers.SmartMotorControllerConfig;
 import yams.motorcontrollers.local.SparkWrapper;
 
 public class ElevatorSubsystem extends SubsystemBase {
   private SparkMax leftSpark = new SparkMax(ElevatorConstants.LEFT_ID, SparkLowLevel.MotorType.kBrushless);
   private SparkMax rightSpark = new SparkMax(ElevatorConstants.RIGHT_ID, SparkLowLevel.MotorType.kBrushless);
 
-  private SmartMotorController SMC = new SparkWrapper(rightSpark, ElevatorConstants.DCMOTOR, ElevatorConstants.SMC_CONFIG.withSubsystem(this).withFollowers(Pair.of(leftSpark,true)));
+  private SmartMotorControllerConfig leftConfig = ElevatorConstants.SMC_CONFIG.clone().withSubsystem(this);
+  private SmartMotorControllerConfig rightConfig = ElevatorConstants.SMC_CONFIG.clone().withSubsystem(this);
 
-  private final Elevator m_elevator = new Elevator(ElevatorConstants.ELEVATOR_CONFIG, SMC);
+  private SmartMotorController leftSMC = new SparkWrapper(leftSpark, ElevatorConstants.DCMOTOR, leftConfig.withMotorInverted(true));
+  private SmartMotorController rightSMC = new SparkWrapper(rightSpark, ElevatorConstants.DCMOTOR, rightConfig.withLooselyCoupledFollowers(leftSMC));
+
+  private final Elevator m_elevator = new Elevator(ElevatorConstants.ELEVATOR_CONFIG, rightSMC);
 
   public ElevatorSubsystem() {
-
+    
   }
 
   public void periodic() {
