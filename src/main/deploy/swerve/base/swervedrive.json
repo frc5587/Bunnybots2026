@@ -1,6 +1,6 @@
 {
   "imu": {
-    "type": "none",
+    "type": "pigeon",
     "id": 25,
     "canbus": null
   },

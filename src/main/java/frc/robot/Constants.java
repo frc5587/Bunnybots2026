@@ -58,9 +58,9 @@ public final class Constants {
 
     public static final Distance BOTTOM_HEIGHT = Inches.of(0);
     public static final Distance PANTRY_HEIGHT = Inches.of(10);
-    public static final Distance FIRST_LEVEL_HEIGHT = Inches.of(43.75);
-    public static final Distance SECOND_LEVEL_HEIGHT = Inches.of(57.75);
-    public static final Distance THIRD_LEVEL_HEIGHT = Inches.of(72.25);
+    public static final Distance FIRST_LEVEL_HEIGHT = Meters.of(1.02);
+    public static final Distance SECOND_LEVEL_HEIGHT = Meters.of(1.35);
+    public static final Distance THIRD_LEVEL_HEIGHT = Meters.of(1.35);
 
     // config stuff
     public static final Mass ELEVATOR_MASS = Kilograms.of(20); // TODO: use real elevator mass
@@ -71,7 +71,7 @@ public final class Constants {
 
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withMechanismCircumference(CIRCUMFERENCE)
-        .withClosedLoopController(30, 0, 0)
+        .withClosedLoopController(.25, 0, 0)
         .withSoftLimits(Meters.of(0), HEIGHT.minus(Inches.of(.25))) // .25" below max height
         .withStartingPosition(Meters.of(0)) // Required to simulate the elevator
         .withGearing(GEARING)
@@ -79,8 +79,8 @@ public final class Constants {
         .withTelemetry("ElevatorMotor", TelemetryVerbosity.HIGH)
         .withStatorCurrentLimit(Amps.of(40))
         .withVoltageCompensation(Volts.of(12))
-        .withMotorInverted(false)
-        .withFeedforward(new ElevatorFeedforward(0, 0.1, 0, 0))
+        .withMotorInverted(true)
+        .withFeedforward(new ElevatorFeedforward(0, 0.02, 0, 0))
         .withControlMode(ControlMode.CLOSED_LOOP);
 
     public static final ElevatorConfig ELEVATOR_CONFIG = new ElevatorConfig()

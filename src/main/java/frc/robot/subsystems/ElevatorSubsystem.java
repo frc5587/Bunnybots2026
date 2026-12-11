@@ -20,7 +20,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   private SmartMotorControllerConfig leftConfig = ElevatorConstants.SMC_CONFIG.clone().withSubsystem(this);
   private SmartMotorControllerConfig rightConfig = ElevatorConstants.SMC_CONFIG.clone().withSubsystem(this);
 
-  private SmartMotorController leftSMC = new SparkWrapper(leftSpark, ElevatorConstants.DCMOTOR, leftConfig.withMotorInverted(true));
+  private SmartMotorController leftSMC = new SparkWrapper(leftSpark, ElevatorConstants.DCMOTOR, leftConfig.withMotorInverted(false));
   private SmartMotorController rightSMC = new SparkWrapper(rightSpark, ElevatorConstants.DCMOTOR, rightConfig.withLooselyCoupledFollowers(leftSMC));
 
   private final Elevator m_elevator = new Elevator(ElevatorConstants.ELEVATOR_CONFIG, rightSMC);
