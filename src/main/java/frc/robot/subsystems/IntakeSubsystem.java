@@ -70,8 +70,8 @@ public class IntakeSubsystem extends SubsystemBase {
    * @return A command to start the intake.
    */
   public Command outtakeOnce() {
-    smc.setEncoderPosition(Angle.ofBaseUnits(0, Rotations));
-    return intake.set(IntakeConstants.OUTTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) > IntakeConstants.OUTTAKE_ROTATIONS))
+    return Commands.runOnce(() -> smc.setEncoderPosition(Angle.ofBaseUnits(0, Rotations)))
+           .andThen(intake.set(IntakeConstants.OUTTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) > IntakeConstants.OUTTAKE_ROTATIONS)))
            .andThen(intake.set(IntakeConstants.INTAKE_DUTY_CYCLE).raceWith(Commands.waitUntil(() -> Math.abs(smc.getRotorPosition().in(Rotation)) < 1.0)));
   }
 
