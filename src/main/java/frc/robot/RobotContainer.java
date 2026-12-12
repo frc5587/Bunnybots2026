@@ -6,11 +6,13 @@ package frc.robot;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.wpilibj.PowerDistribution;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.Constants.DrivebaseConstants;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.SwerveDriveSubsystem;
@@ -27,16 +29,16 @@ public class RobotContainer {
   private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
   // private final PhotonVisionSubsystem photonVision = new PhotonVisionSubsystem(swerve);
 
-  private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(driver::getLeftY,
-                                                                                driver::getLeftX,
+  private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(() -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE).calculate(driver.getLeftY()),
+                                                                                () -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE).calculate(driver.getLeftX()),
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(driver::getRightX, driver::getRightY)
-                                                .headingWhile(true)
+                                                .headingWhile(false)
                                                 .deadband(0.05)
                                                 .allianceRelativeControl(true);
 
-  private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> driver.getLeftY() / 2,
-                                                                                () -> 0.0,
+  private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE / 2.0).calculate(driver.getLeftY() / 2.0),
+                                                                                () -> Math.max(-0.1, Math.min(0.1, driver.getLeftX())),
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(() -> -1, () -> 0)
                                                 .headingWhile(true)

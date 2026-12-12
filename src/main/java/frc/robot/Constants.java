@@ -5,6 +5,7 @@ import static edu.wpi.first.units.Units.Inches;
 import static edu.wpi.first.units.Units.Kilograms;
 import static edu.wpi.first.units.Units.Meters;
 import static edu.wpi.first.units.Units.MetersPerSecond;
+import static edu.wpi.first.units.Units.MetersPerSecondPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.controller.ElevatorFeedforward;
@@ -27,8 +28,8 @@ public final class Constants {
   public static final class DrivebaseConstants {
     public static final Mass ROBOT_MASS = Kilograms.of(100); //TODO: use real mass
     public static final double LOOP_TIME = 0.13; // s, 20ms + 110ms sprk max velocity lag
-
-    public static final LinearVelocity MAX_SPEED = MetersPerSecond.of(2.0); // m/s TODO: use real max speed
+    public static final LinearVelocity MAX_SPEED = MetersPerSecond.of(0.5); // m/s TODO: use real max speed
+    public static final double DRIVE_RAMP_RATE = 1.0;
     public static final double WHEEL_LOCK_TIME = 10; // Hold time on motor brakes when disabled in seconds
   }
 
@@ -37,7 +38,7 @@ public final class Constants {
     public static final double INTAKE_DUTY_CYCLE = .5;
     public static final double OUTTAKE_DUTY_CYCLE = -.8;
     public static final double OUTTAKE_ROTATIONS = 3.0; // TODO: tune outtake distance
-    public static final Current CURRENT_LIMIT = Amps.of(40);
+    public static final Current CURRENT_LIMIT = Amps.of(60);
 
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withControlMode(ControlMode.CLOSED_LOOP)
@@ -72,6 +73,7 @@ public final class Constants {
     public static final SmartMotorControllerConfig SMC_CONFIG = new SmartMotorControllerConfig()
         .withMechanismCircumference(CIRCUMFERENCE)
         .withClosedLoopController(.25, 0, 0)
+        .withTrapezoidalProfile(MetersPerSecond.of(0.3), MetersPerSecondPerSecond.of(0.1))
         .withSoftLimits(Meters.of(0), HEIGHT.minus(Inches.of(.25))) // .25" below max height
         .withStartingPosition(Meters.of(0)) // Required to simulate the elevator
         .withGearing(GEARING)

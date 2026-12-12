@@ -54,7 +54,7 @@ public class IntakeSubsystem extends SubsystemBase {
    * @return A command to manually spin the intake
    */
   public Command manual() {
-    return intake.set(SmartDashboard.getNumber("Intake Dutycycle", 0.0));
+    return intake.set(() -> SmartDashboard.getNumber("Intake Dutycycle", 0.0));
   }
 
   /**
