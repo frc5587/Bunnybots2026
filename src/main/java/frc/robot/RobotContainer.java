@@ -29,15 +29,19 @@ public class RobotContainer {
   private final SwerveDriveSubsystem swerve = new SwerveDriveSubsystem();
   // private final PhotonVisionSubsystem photonVision = new PhotonVisionSubsystem(swerve);
 
-  private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(() -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE).calculate(driver.getLeftY()),
-                                                                                () -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE).calculate(driver.getLeftX()),
+  SlewRateLimiter slewRateLimiter1 = new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE);
+  SlewRateLimiter slewRateLimiter2 = new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE);
+  SlewRateLimiter slewRateLimiter3 = new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE);
+
+  private final SwerveInputStream driveStream = swerve.getAngularVelocityStream(() -> slewRateLimiter1.calculate(driver.getLeftY()),
+                                                                                () -> slewRateLimiter2.calculate(driver.getLeftX()),
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(driver::getRightX, driver::getRightY)
                                                 .headingWhile(false)
                                                 .deadband(0.05)
                                                 .allianceRelativeControl(true);
 
-  private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> new SlewRateLimiter(DrivebaseConstants.DRIVE_RAMP_RATE / 2.0).calculate(driver.getLeftY() / 2.0),
+  private final SwerveInputStream aimingDriveStream = swerve.getAngularVelocityStream(() -> slewRateLimiter3.calculate(driver.getLeftY() / 2.0),
                                                                                 () -> Math.max(-0.1, Math.min(0.1, driver.getLeftX())),
                                                                                 driver::getRightX)
                                                 .withControllerHeadingAxis(() -> -1, () -> 0)
