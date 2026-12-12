@@ -62,6 +62,7 @@ public final class Constants {
     public static final Distance FIRST_LEVEL_HEIGHT = Meters.of(1.02);
     public static final Distance SECOND_LEVEL_HEIGHT = Meters.of(1.35);
     public static final Distance THIRD_LEVEL_HEIGHT = Meters.of(1.35);
+    public static final LinearVelocity HOMING_VELOCITY = MetersPerSecond.of(-0.1);
 
     // config stuff
     public static final Mass ELEVATOR_MASS = Kilograms.of(20); // TODO: use real elevator mass

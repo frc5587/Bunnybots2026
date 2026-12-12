@@ -1,11 +1,15 @@
 package frc.robot.subsystems;
 
+import static edu.wpi.first.units.Units.Radians;
+import static edu.wpi.first.units.Units.Rotations;
+
 import com.revrobotics.spark.SparkLowLevel;
 import com.revrobotics.spark.SparkMax;
 
 import edu.wpi.first.math.Pair;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 import yams.mechanisms.positional.Elevator;
@@ -42,7 +46,20 @@ public class ElevatorSubsystem extends SubsystemBase {
   public Command setHeight(Distance height) {
     return m_elevator.setHeight(height);
   }
+  public Command homeToBottom() {
+    return Commands.runOnce(() -> { rightSMC.setEncoderPosition(Radians.of(0.0));
+                                    leftSMC.setEncoderPosition(Radians.of(0.0));});
+  }
 
+  public Command home() {
+    return Commands.runOnce(() -> { rightSMC.applyConfig(rightConfig.clone().withSoftLimits(Rotations.of(-10000), Rotations.of(10000)));
+                                    leftSMC.applyConfig(leftConfig.clone().withSoftLimits(Rotations.of(-10000), Rotations.of(10000)));})
+           .andThen(Commands.run(() -> m_elevator.setMeasurementVelocitySetpoint(ElevatorConstants.HOMING_VELOCITY)))
+           .until(() -> rightSpark.getOutputCurrent() > 30.0)
+           .andThen(homeToBottom())
+           .andThen(Commands.runOnce(() -> { rightSMC.applyConfig(rightConfig);
+                                             leftSMC.applyConfig(leftConfig);}));
+  }
   public Command bottom() {
     return m_elevator.setHeight(ElevatorConstants.BOTTOM_HEIGHT);
   }

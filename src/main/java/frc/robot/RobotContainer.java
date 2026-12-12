@@ -63,7 +63,7 @@ public class RobotContainer {
 
     driver.x().whileTrue(swerve.drive(aimingDriveStream))
               .onFalse(swerve.drive(driveStream));
-
+    driver.start().onTrue(swerve.zeroGyro());
 
     operator.y().onTrue(elevator.thirdLevel());
     operator.b().onTrue(elevator.secondLevel());
@@ -73,7 +73,8 @@ public class RobotContainer {
     operator.leftTrigger().onTrue(elevator.bottom());
     operator.leftBumper().onTrue(elevator.pantry());
 
-    operator.povDown().whileTrue(intake.manual());
+    operator.povRight().whileTrue(intake.manual());
+    operator.povDown().whileTrue(elevator.homeToBottom());
 
     operator.rightTrigger().whileTrue(intake.intake());
     operator.rightBumper().whileTrue(intake.outtakeContinuous());
