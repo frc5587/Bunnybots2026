@@ -125,7 +125,6 @@ public class SwerveDriveSubsystem extends SubsystemBase {
   public SwerveInputStream getAngularVelocityStream(DoubleSupplier x, DoubleSupplier y, DoubleSupplier rot) {
     return SwerveInputStream.of(drive, x, y).withControllerRotationAxis(rot);
   }
-
   /**
    * Get the current heading of the robot, as reported by odometry.
    *

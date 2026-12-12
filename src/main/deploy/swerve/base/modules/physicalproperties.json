@@ -3,7 +3,7 @@
   "robotMass": 80,
   "wheelGripCoefficientOfFriction": 1.19,
   "currentLimit": {
-    "drive": 40,
+    "drive": 50,
     "angle": 30
   },
   "conversionFactors": {

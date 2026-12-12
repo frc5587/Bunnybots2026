@@ -67,6 +67,8 @@ public class RobotContainer {
     operator.leftTrigger().onTrue(elevator.bottom());
     operator.leftBumper().onTrue(elevator.pantry());
 
+    operator.povDown().whileTrue(intake.manual());
+
     operator.rightTrigger().whileTrue(intake.intake());
     operator.rightBumper().whileTrue(intake.outtakeContinuous());
   }

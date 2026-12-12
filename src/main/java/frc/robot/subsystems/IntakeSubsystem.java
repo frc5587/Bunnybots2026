@@ -30,6 +30,7 @@ public class IntakeSubsystem extends SubsystemBase {
 
   public IntakeSubsystem() {
     SmartDashboard.putBoolean("Intake Stalling", false);
+    SmartDashboard.putNumber("Intake Dutycycle", 0.0);
   }
 
   /**
@@ -46,6 +47,14 @@ public class IntakeSubsystem extends SubsystemBase {
    */
   public Command intake() {
     return intake.set(IntakeConstants.INTAKE_DUTY_CYCLE);
+  }
+
+  /**
+   * Starts spinning the intake at the dutycycle stored in smartdashboard as "Intake Dutycycle"
+   * @return A command to manually spin the intake
+   */
+  public Command manual() {
+    return intake.set(SmartDashboard.getNumber("Intake Dutycycle", 0.0));
   }
 
   /**
