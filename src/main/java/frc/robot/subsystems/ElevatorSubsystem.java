@@ -46,7 +46,7 @@ public class ElevatorSubsystem extends SubsystemBase {
   public Command setHeight(Distance height) {
     return m_elevator.setHeight(height);
   }
-  public Command zeroToBottom() {
+  public Command homeToBottom() {
     return Commands.runOnce(() -> { rightSMC.setEncoderPosition(Radians.of(0.0));
                                     leftSMC.setEncoderPosition(Radians.of(0.0));});
   }
@@ -56,7 +56,7 @@ public class ElevatorSubsystem extends SubsystemBase {
                                     leftSMC.applyConfig(leftConfig.clone().withSoftLimits(Rotations.of(-10000), Rotations.of(10000)));})
            .andThen(Commands.run(() -> m_elevator.setMeasurementVelocitySetpoint(ElevatorConstants.HOMING_VELOCITY)))
            .until(() -> rightSpark.getOutputCurrent() > 30.0)
-           .andThen(zeroToBottom())
+           .andThen(homeToBottom())
            .andThen(Commands.runOnce(() -> { rightSMC.applyConfig(rightConfig);
                                              leftSMC.applyConfig(leftConfig);}));
   }
